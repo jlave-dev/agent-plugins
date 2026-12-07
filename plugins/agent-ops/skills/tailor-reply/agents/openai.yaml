@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tailor a Reply"
+  short_description: "Shape a reply around what its reader knows"
+  default_prompt: "Use $tailor-reply to answer this person based on what they know, what they have tried, and what they need from me."
