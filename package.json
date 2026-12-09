@@ -1,6 +1,6 @@
 {
   "name": "agent-plugins",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "description": "Installable agent plugins and a Codex plugin marketplace",
   "private": true,
   "license": "MIT",

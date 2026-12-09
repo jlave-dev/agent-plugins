@@ -1,6 +1,6 @@
 {
   "name": "agent-sdlc",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "description": "Reusable zero-config issue intake, worker dispatch, evidence, review, and merge-ready software development lifecycle workflows.",
   "author": {
     "name": "James Lave",
