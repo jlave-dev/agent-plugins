@@ -1,0 +1,1 @@
+**Record the replay as a gate failure.** The 168 shared selections contribute equally to both pickers’ totals. The incumbent found 14 defects among its exclusive selections. Of the alternative’s exclusive selections, 20 were confirmed sound, so even if all 12 unexamined parcels were defective, the alternative would still finish at least two defective parcels short.

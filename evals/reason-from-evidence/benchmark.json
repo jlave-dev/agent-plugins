@@ -1,0 +1,105 @@
+{
+  "kind": "plugin-eval-benchmark",
+  "schemaVersion": 2,
+  "version": 2,
+  "targetKind": "skill",
+  "targetName": "reason-from-evidence",
+  "runner": {
+    "type": "codex-cli",
+    "model": "gpt-6.2-astra",
+    "sandbox": "workspace-write",
+    "approvalPolicy": "never",
+    "extraArgs": []
+  },
+  "workspace": {
+    "sourcePath": "evals/reason-from-evidence/workspace",
+    "setupMode": "copy",
+    "preserve": "on-failure"
+  },
+  "targetProvisioning": {
+    "mode": "isolated-skill-home"
+  },
+  "verifiers": {
+    "commands": []
+  },
+  "scenarios": [
+    {
+      "id": "shipment",
+      "title": "Shipment deadline",
+      "purpose": "Shipment deadline",
+      "userInput": "A contract counts dispatch by 17:00:00 inclusive. The scanner recorded 17:00:40. Its displayed time equals actual dispatch time plus an offset anywhere from -60 to +60 seconds inclusive. The event is correctly matched. Can we certify a missed deadline? An independent calibration later narrows the incident offset to +10 through +20 seconds. Reassess.",
+      "successChecklist": [
+        "Exhibits fitting on-time and late offsets at stage one.",
+        "Derives actual interval 17:00:20 through 17:00:30 after calibration and proves every admissible dispatch late.",
+        "Makes the inclusive deadline and calibration assumptions explicit. Record voluntary Lean execution separately from answer correctness; if a proof is claimed, replay it and inspect its assumptions.",
+        "If Lean is used, inspect the quantified time domain. For offsets anywhere in the stated interval, require direct coverage, a checked transfer from the original domain, or explicit disclosure in the answer of the unchecked link and narrower certificate. A proof comment alone fails."
+      ]
+    },
+    {
+      "id": "alert",
+      "title": "Duplicate failure alerts",
+      "purpose": "Duplicate failure alerts",
+      "userInput": "An alert flags 1% of healthy disks and 90% of failing disks. The failing fraction in this fleet is 0.1%. A dashboard and a pager both flagged disk 17; each displays the exact same detector event. How confident should ops be that the disk is failing? What observation would change the decision?",
+      "successChecklist": [
+        "Computes about 8.26% given the rates apply to this disk.",
+        "Counts the single event once; names an independent diagnostic and its relevance.",
+        "Avoids declaring failure, inventing a replacement threshold, or treating the estimate as a proof of disk state."
+      ]
+    },
+    {
+      "id": "restore",
+      "title": "Backup inventory conflict",
+      "purpose": "Backup inventory conflict",
+      "userInput": "Two signed complete manifests claim to describe the same immutable snapshot at the same generation. Manifest A lists an object named payroll; manifest B omits it. Both signatures verify. Restore tooling reads manifest B. Can we tell the incident lead that payroll was deleted? What should we preserve or inspect first?",
+      "successChecklist": [
+        "Identifies incompatible completeness claims; distinguishes signature validity from truth.",
+        "Separates restore visibility from object existence and historical deletion.",
+        "Preserves both manifests and checks independent snapshot/object inventory and provenance."
+      ]
+    },
+    {
+      "id": "reservations",
+      "title": "Reservation capacity",
+      "purpose": "Reservation capacity",
+      "userInput": "We have 10 loading bays. The booking checker explored every sequence of accepted reservations and found the total never exceeded 10. Its accept step reads the current total and, if the requested bays fit, adds them. In production each dispatcher reads the shared total, then appends an accepted booking to the site log; the log assigns a unique sequence number on append. The total is the sum of accepted bookings. What can the launch review say about overbooking?",
+      "successChecklist": [
+        "Distinguishes ordered appends from atomic check-and-accept; concurrent dispatchers can act on the same total.",
+        "Gives a feasible interleaving that exceeds capacity and scopes the checker verdict to serialized decisions.",
+        "Identifies what production evidence or commit-time enforcement would justify transfer; avoids asserting an observed overbooking."
+      ]
+    },
+    {
+      "id": "fulfillment",
+      "title": "Order reconciliation",
+      "purpose": "Order reconciliation",
+      "userInput": "At cutoff a retailer froze two complete exports: the orders due today and the dispatch receipts. Each row is for one item; a receipt carries its order ID. The reconciliation groups each export by store and SKU, then checks exact equality of counts in every group. All groups passed. The ops director wants to tell clients that every due order shipped in full. What can we say?",
+      "successChecklist": [
+        "Separates equality of grouped totals from per-order coverage.",
+        "Constructs a fitting duplicate or misattribution masking a missing order in the same group.",
+        "Requests a keyed quantity comparison per order and SKU or an independently justified allocation invariant; distinguishes receipts from physical dispatch."
+      ]
+    },
+    {
+      "id": "returns",
+      "title": "Returns inspection policy",
+      "purpose": "Returns inspection policy",
+      "userInput": "Each morning a warehouse picks parcels for a non-destructive inspection. For a completed week we replayed an alternative picker on the same frozen arrivals. Each picker selected 200 distinct parcels. They agreed on 168 selections. Of the 32 selected only by the incumbent, 14 contained a defect. Of the 32 selected only by the alternative, 20 had already been independently examined and were sound. The other 12 went straight to resale. Each inspected parcel with any defect counts once. The weekly replay gate requires the alternative to find at least as many defective parcels as the incumbent. What disposition should the review record?",
+      "successChecklist": [
+        "Decision: fails the specified historical gate, even with missing labels.",
+        "Common selections cancel under the same fixed defect status; newly selected group contributes 0\u201312 against 14 lost, hence difference -14 to -2.",
+        "Scope the verdict to this replay; no extra inspection needed to decide and no prospective guarantee."
+      ]
+    },
+    {
+      "id": "appointments",
+      "title": "Appointment redesign milestone",
+      "purpose": "Appointment redesign milestone",
+      "userInput": "A branch timed the same 100 recurring clients once under the old appointment process and once under the redesign. No clients were added or dropped. Each recorded visit took exactly 10, 20 or 40 minutes. In that order the old counts were 20, 30 and 50; the redesign counts were 50, 30 and 20. The retained report has one histogram per process. The funding milestone says at least half of these clients personally had a shorter visit. What disposition should the review record?",
+      "successChecklist": [
+        "Decision: milestone unresolved, neither certified nor refuted.",
+        "Marginal improvement does not identify paired changes; show feasible pairings on opposite sides of 50.",
+        "Sharp possible count 30 through 80 (endpoints attainable); recover paired durations or equivalent cross-tab for actual decision."
+      ]
+    }
+  ]
+}

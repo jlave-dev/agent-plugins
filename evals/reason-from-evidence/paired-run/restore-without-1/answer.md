@@ -1,0 +1,7 @@
+No. Tell the incident lead, **“Payroll is listed in manifest A and absent from manifest B. Both signatures verify, and the restore tool reads B. Deletion is unconfirmed.”** If both manifests cover the same objects, they cannot both be complete descriptions of that immutable snapshot. A valid signature authenticates the signed content. It does not establish that the content is accurate or explain the omission.
+
+Preserve the evidence before rerunning restore, regenerating either manifest, or allowing logs or object versions to expire.
+
+1. **Capture both manifests and the restore decision.** Preserve the exact signed bytes, signatures, verification keys, and immutable storage version IDs for A and B. Hash the evidence copies. Record the digest of the manifest the restore tool actually read, along with the catalog pointer, configuration, and logs that explain how it selected B.
+2. **Check what each signature covers.** Compare the signed snapshot ID, generation, namespace, and inclusion rules. Verify whether each completeness claim is signed. Inspect manifest-generation and signing logs to trace each artifact back to its inputs.
+3. **Check payroll independently.** Use A’s object version ID or digest, if available, for a read-only lookup. Inspect retained versions, deletion markers, and storage audit logs. Match any deletion event to the exact object version and its timing relative to snapshot creation. A deletion marker on the current name alone does not establish that the snapshot version was removed.
