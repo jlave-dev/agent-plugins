@@ -5,93 +5,67 @@ description: Investigate evidence with explicit hypotheses and justified conclus
 
 # Reason from Evidence
 
-Build an auditable case. Do not turn observations into conclusions by narration.
+Lead with the weakest claim that answers the decision. Give the scope, time
+window and system boundary. Preserve volatile evidence before testing.
 
-## Set the proof standard
+## Investigate
 
-Use these labels exactly:
+1. Keep a ledger: ID, observation or report, source, time, scope, reliability
+   and dependencies. Separate “the log records X” from “X happened.” Identify
+   accepted facts, constraints and assumptions. Normalize clocks and terms.
+   Isolate contradictory premises before drawing inferences.
+2. Generate competing explanations, including measurement error and other
+   causes. For each, distinguish necessary predictions from expected ones.
+   Seek disconfirming observations. Only eliminate a possibility when a trusted
+   premise excludes it. Claim exhaustiveness only with justification.
+3. Rank viable explanations using stated base rates and likelihoods, or give
+   an explicit ordinal basis and uncertainty. Count shared sources once.
+   Absence matters only if detection was reliable. If one hypothesis implies
+   another, retain stronger detail only when its added commitments have support.
+4. Choose the smallest safe test on which survivors differ. Account for cost,
+   delay and evidence loss. Revise earlier conclusions when premises change.
+   Stop when the decision threshold is met, one action works across survivors,
+   or another test costs more than its decision value.
 
-- **Logically entailed:** Every admissible model of the stated facts, constraints,
-  and assumptions makes the claim true.
-- **Consistent with the facts:** At least one admissible model permits the claim.
-  This is viability, not support.
-- **Likely:** A stated probabilistic model or evidence-weighting method ranks the
-  claim above alternatives. Give the basis and uncertainty.
-- **Speculative:** The claim is not refuted but has little positive support.
-- **Refuted:** The claim conflicts with a trusted fact or necessary constraint.
-- **Unknown:** Available evidence cannot classify the claim.
+## Classify each claim
 
-Let `K = F ∪ C ∪ A`, where `F` is accepted facts, `C` is constraints, and `A`
-is explicit assumptions. For a consistent `K` and a claim `q`:
+- **Logically entailed** — true in every admissible history.
+- **Refuted** — false in every admissible history.
+- **Consistent with the facts** — at least one history fits; viability alone
+  supplies no weight.
+- **Likely** — ranks above alternatives on a stated evidential basis.
+- **Speculative** — little positive support.
+- **Unknown** — evidence is insufficient to decide.
 
-```text
-entailed:   K ⊨ q              refuted: K ∪ {q} is unsatisfiable
-consistent: some model satisfies K ∪ {q}
-```
+Report supporting evidence IDs, assumptions, conflicts and surviving
+alternatives. For each material assumption, give its support and what
+withdrawing it changes. Finish with the next discriminating observation.
 
-Do not call uncertain premises facts. A valid deduction from an uncertain
-assumption remains conditional on that assumption.
+## When replay helps
 
-## Run the investigation
+Use Lean when a reviewer needs to replay a decision-relevant deduction,
+such as certifying a bound across uncertainty or testing a disputed rule.
+If the decision turns on which record matches reality, preserve and inspect
+independent evidence first. Formalizing a missing measurement as a free
+variable adds little. See the [framework guide and latency example](references/framework-guide.md).
 
-1. **Frame the question.** State the exact outcome, scope, time window, system
-   boundary, and required confidence. Preserve volatile evidence before tests
-   or remediation can change it.
-2. **Build an evidence ledger.** Give each item an ID. Record its type
-   (`observation`, `report`, `accepted fact`, `assumption`, or `constraint`),
-   source, time, scope, reliability, and dependencies. Treat “the log contains
-   X” separately from “X occurred.”
-3. **Check the base.** Normalize terms and time zones. Flag conflicts, stale
-   records, missing intervals, and shared sources. If trusted premises
-   contradict, isolate disputed subsets; do not derive arbitrary conclusions
-   from the inconsistent set.
-4. **Generate hypotheses abductively.** Include distinct causal families,
-   ordinary failures, process or measurement error, and `other/unknown`.
-   State any completeness claim. Do not confuse a good explanation with proof.
-5. **Derive predictions.** For each hypothesis, list what must be true, what
-   would be expected, what would distinguish it, and what would refute it.
-   Search for disconfirming evidence before confirming detail.
-6. **Prune deductively.** Refute a hypothesis only when it violates a trusted
-   fact or necessary constraint. Use a truth table, timeline, dependency graph,
-   CSP/SAT/SMT solver, query, or small model when manual consistency checks are
-   unreliable. Keep surviving hypotheses; survival alone adds no probability.
-7. **Remove unsupported specificity.** Map entailment or subsumption among
-   survivors. If `Hstrong ⊨ Hweak`, then `Hweak` is weaker and the claims are
-   not mutually exclusive alternatives. Prefer the weakest claim that is still
-   adequate for the question or decision; retain stronger detail only when
-   evidence supports its added commitments. Do not confuse shorter wording with
-   logical weakness. Without a justified task distribution, weakness is a
-   reporting discipline, not evidence that a causal hypothesis is more likely.
-8. **Rank survivors.** Use base rates, evidence likelihood, causal fit, number
-   of unsupported assumptions, and source quality. Use
-   `P(H|E) ∝ P(E|H)P(H)` only when priors and likelihoods are defensible.
-   Otherwise use an explicit ordinal ranking. Do not double-count correlated
-   evidence.
-9. **Choose the next test.** Prefer evidence for which leading hypotheses make
-   different predictions. Balance expected discrimination against cost, delay,
-   risk, reversibility, and evidence destruction. Treat absent evidence as
-   evidence only when detection was expected and reliable.
-10. **Update and stop deliberately.** Add results to the ledger, withdraw
-   defeated defaults, and re-run consistency and ranking. Stop when the required
-   decision threshold is met, one safe action dominates across survivors, or
-   further evidence costs more than its decision value.
+When the conclusion depends on whether deployed code enforces a modeled rule,
+record that assumption and use `verify-behavior`, if available, to check it
+against the implementation.
 
-For formal framework selection, worked examples, and a copyable worksheet, read
-[the framework guide](references/framework-guide.md).
-
-## Report
-
-Lead with the weakest decision-sufficient conclusion. Include:
-
-1. Question and scope.
-2. Accepted facts, constraints, and explicit assumptions.
-3. A hypothesis table with status, broader or narrower related hypotheses,
-   supporting evidence, conflicts, required assumptions, and decisive next test.
-4. Contradictions and evidence-quality limits.
-5. Conclusion labeled **logically entailed**, **consistent**, **likely**,
-   **speculative**, **refuted**, or **unknown**.
-6. Residual alternatives and the smallest next evidence-gathering action.
-
-State whether a formal result proves the real system or only its model. Never
-claim that one surviving explanation is true unless the hypothesis set is
-demonstrably exhaustive and the evidence entails it.
+- State the original claim and map model premises to ledger entries. For a
+  universal verdict, prove it over the claimed domain, or prove that every
+  admissible original case maps to a fitting model case and that its verdict
+  implies the original verdict. For possibility, show the witness is realizable
+  in the original domain. For any unchecked link, report the exact assumption,
+  affected cases and narrower checked theorem. Comments and samples do not
+  establish a universal link.
+- Exhibit a fitting history, including any added assumptions, to rule out
+  vacuous entailment. Prove the verdict or its negation for every fitting
+  history. To show the evidence leaves it open, exhibit two fitting histories
+  with opposite outcomes. Failure to find a proof establishes neither.
+  Calling a premise necessary requires the reverse implication.
+- Save the proof, run it, inspect `#print axioms` for each theorem and witness.
+  Report the plain-language theorem, assumptions, file, toolchain, replay
+  command and dependencies. Claim Lean verification only after success without
+  `sorryAx` or unreviewed axioms. If unavailable, mark the deduction unchecked.
