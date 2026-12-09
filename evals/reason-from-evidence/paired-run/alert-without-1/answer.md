@@ -1,3 +1,0 @@
-Ops should put the probability that disk 17 is failing at **about 8.3%**. The dashboard and pager show the same event, so it counts once. Per 100,000 disks, you’d expect 90 of the 100 failing disks to trigger the alert, along with 999 of the 99,900 healthy disks. That makes the chance of failure given an alert \(90/(90+999)\).
-
-A separate diagnostic, such as a disk self-test, could change the decision. A failed self-test raises the estimate if, **among already-alerted disks**, failing disks are more likely than healthy ones to fail that test. Whether that warrants replacement depends on the cost of replacing a healthy disk versus the cost of leaving a failing one in service.

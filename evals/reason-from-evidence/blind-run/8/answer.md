@@ -1,3 +1,0 @@
-**Record a fail for the completed week.** The 168 shared selections contribute equally to both totals. The incumbent found 14 defective parcels among its exclusive selections. Of the alternative’s 32 exclusive selections, 20 were confirmed sound. Even if all 12 resale parcels were defective, the alternative would finish two short of a tie. Their unknown status affects only the size of the shortfall.
-
-The [replay proof](./WeeklyReplay.lean) checks both the bound and a case attaining it. Replay with `lean WeeklyReplay.lean` using Lean 4.36.0 and its core library. The bound uses the standard axioms `propext` and `Quot.sound`. The attaining case uses none.

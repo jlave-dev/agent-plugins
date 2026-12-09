@@ -1,3 +1,0 @@
-**Record a fail for the completed week.** The 168 shared selections contribute equally to both pickers’ totals. The incumbent found 14 defective parcels among its exclusive selections. Of the alternative’s exclusive selections, 20 were sound. Even if all 12 resale parcels were defective, the alternative would still finish **two defective parcels short**. No further inspection is needed to decide the gate.
-
-[Replayable Lean proof](./WeeklyReplay.lean) · Run `elan run leanprover/lean4:v4.36.0 lean WeeklyReplay.lean`. The proof uses Lean core and the standard axioms `propext` and `Quot.sound`. The example attaining the two-parcel shortfall uses no axioms.
