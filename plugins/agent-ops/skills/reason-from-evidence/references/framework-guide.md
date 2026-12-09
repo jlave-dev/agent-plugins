@@ -22,15 +22,14 @@ first three observations below.
 | Affected canary on A, after rollback | No retention | No retention |
 | Affected canary **had it run A during the incident** | No retention | Retention |
 
-**Evidence and assumptions.** E1 is the reported telemetry, E2 the hypothetical
-canary observations, and A1 the clock bound. `Fits` accepts these as inputs.
-`ButForB` compares versions on the same canary during the incident.
-`versionWitness` and `lockWitness` each prove that their history fits and give
-opposite answers to the claim. The lock is a possible explanation.
+**Evidence and assumptions.** E1 is telemetry, E2 the canary readings, A1 the
+clock bound. Applying `Fits` assumes E2 measures actual retention on the named
+canary, version and period. A missed detection after rollback breaks that link.
+`versionWitness` and `lockWitness` both fit but disagree on `ButForB`.
 
 **Conditional result.** A2 (`PersistenceUnderA`) says that if the affected
 canary would have retained on A during the incident, it would still retain on A
-after rollback. Under E1, E2 and A1, `causalIffPersistence` proves that A2 is
+after rollback. Within that model, `causalIffPersistence` proves that A2 is
 necessary and sufficient for `ButForB`. The version-driven witness satisfies A2
 by that equivalence. A2 has no independent support in the reported measurements.
 With A2 the canary claim is **logically entailed**. With A2 withdrawn both
